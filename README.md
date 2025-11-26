@@ -1,23 +1,19 @@
 
-# FAN-SPEED-CONTROLLER-SYSTEM-USING-TEMPERATURE-SENSOR
-# EXP 1(A) FAN SPEED CONTROLLER SYSTEM USING TEMPERATURE SENSOR
 
+# FAN-SPEED-CONTROLLER-SYSTEM-USING-TEMPERATURE-SENSOR
 # Aim:
-	To measure the Temperature using DHT11/DHT22/TMP36  sensor with Arduino UNO Board/ESP-32 using Tinker CAD.
+To measure the Temperature using DHT11/DHT22/TMP36  sensor with Arduino UNO Board/ESP-32 using Tinker CAD.
 
 # Hardware / Software Tools required:
-	PC/ Laptop with Internet connection
-    Tinker CAD tool (Online)
-	Arduino UNO Board/ESP-32
-	Temperature Sensor (DHT11/DHT22/TMP36)
+* PC/ Laptop with Internet connection
+* Tinker CAD tool (Online)
+* Arduino UNO Board/ESP-32
+* Temperature Sensor (DHT11/DHT22/TMP36)
 
 # Circuit Diagram:
+<img width="1280" height="718" alt="image" src="https://github.com/user-attachments/assets/ca998234-ae97-4146-90ea-0ff6370cb2a1" />
 
----
-To upload
---
-
-# Procedure // Modify the procedure based on your circuit
+# Procedure :
 
 Step 1: Set Up the Tinkercad Environment
 1.	Log in to Tinkercad: Open Tinkercad in your web browser and log in to your account.
@@ -54,40 +50,99 @@ Step 7: Save Your Work
 1.	Stop Simulation: Click "Stop Simulation" to end the simulation.
 2.	Save the Circuit: Click "Save" to keep your circuit design and code for future use.
 
-
 # Program
-```
-const int analogIn = A0;
-int humiditysensorOutput = 0;
-int RawValue = 0;
-double Voltage = 0;
-double tempC = 0;
-double tempF = 0;
-
-void setup() {
-	Serial.begin(9600);
-	pinMode(A1, INPUT);
- }
-
-void loop() { // Read temperature sensor RawValue = analogRead(analogIn); Voltage = (RawValue / 1023.0) * 5000; // Convert to millivolts tempC = (Voltage - 500) * 0.1; // LM35 with 500mV offset tempF = (tempC * 1.8) + 32; // Convert to Fahrenheit
-
-Serial.print("Raw Value = ");
-Serial.print(RawValue);
-Serial.print("\t Milli Volts = "); Serial.print(Voltage, 0); Serial.print("\t Temperature in C = "); Serial.print(tempC, 1); Serial.print("\t Temperature in F = "); Serial.println(tempF, 1);
-
-// Read humidity sensor humiditysensorOutput = analogRead(A1); int humidityPercent = map(humiditysensorOutput, 0, 1023, 10, 70);
-
-Serial.print("Humidity: "); Serial.print(humidityPercent); Serial.println("%");
-
-delay(5000); // iterate every 5 seconds }
-```
----
-To upload
-<img width="1310" height="598" alt="image" src="https://github.com/user-attachments/assets/13f40bed-b0f7-4941-9b8a-22f52a702991" />
+~~~
+#include <LiquidCrystal.h>
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
 
 
-# Result
+int val;
+float Temp;
+int motor = 6 ;
+int speed = 0;
+const int buttonPin = 8; 
+int buttonState = 0; 
 
----
-To upload
---
+void setup()
+{
+ lcd.begin(16,2);
+  pinMode(motor, OUTPUT);
+  
+  
+  analogWrite(motor,speed);
+  lcd.clear();
+  speed = 0;
+  analogWrite(motor,speed);
+  delay(1000);
+  lcd.setCursor(0,0);
+  lcd.print("Temperature");
+  lcd.setCursor(0,1);
+  lcd.print("Controlled");
+  lcd.setCursor(12,1);
+  lcd.print("Fan");
+  delay(1000);
+  lcd.clear();
+  lcd.print("Acmegrade");
+ lcd.setCursor(0,1);
+  lcd.print("Project Batch 6");
+  delay(3000);
+  lcd.clear();
+  lcd.noDisplay(); 
+  pinMode(buttonPin, INPUT);
+  while(!(digitalRead(buttonPin)));
+}
+
+
+
+void loop() {
+   
+    lcd.display(); 
+    val= analogRead(0);
+ 
+   float voltage = val * 5.0;
+ voltage /= 1024.0; 
+  float temperatureC = (voltage - 0.5) * 100 ;
+  lcd.setCursor(0,0);
+  lcd.print("Temp :");
+  lcd.setCursor(8,0);
+  lcd.print(temperatureC);
+  delay(1000);
+  lcd.clear();
+  if(temperatureC>20 && temperatureC<24)
+  {
+    speed=60;
+    analogWrite(motor,speed); 
+    lcd.print("Fan Speed: 25% ");
+    delay(2000);
+    lcd.clear();
+    
+  }
+  
+  if(temperatureC>24 && temperatureC<30)
+  { 
+    speed = 125;
+    analogWrite(motor,speed);
+    lcd.print("Fan Speed: 50% ");
+    delay(2000);
+    lcd.clear();
+  }
+  
+  if(temperatureC>30 && temperatureC<50)
+  { 
+    speed = 250;
+    analogWrite(motor,speed);
+    lcd.print("Fan Speed: 100% ");
+    delay(2000);
+    lcd.clear();
+  }
+  
+  
+   else {
+    lcd.noDisplay();
+   }
+}
+~~~
+# Output :
+https://github.com/user-attachments/assets/eb399105-889a-48d1-9d54-79142ebc794a
+# Result :
+Thus,the Temperature using DHT11/DHT22/TMP36 sensor with Arduino UNO Board/ESP-32 using Tinker CAD are verified.
